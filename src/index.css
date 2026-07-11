@@ -1,0 +1,762 @@
+/* =====================================================================
+   الأنماط العامة — Modern Glassmorphism بدرجات وردية/موف رومانسية
+   ===================================================================== */
+
+:root {
+  --bg-pink-light: #ffd9e8;
+  --bg-purple-soft: #d8c7f0;
+  --bg-deep: #3a1130;
+  --glass-bg: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-highlight: rgba(255, 214, 236, 0.35);
+  --accent-pink: #ff8fc0;
+  --accent-pink-strong: #ff5fa2;
+  --text-main: #3a1130;
+  --text-soft: #6b3b5c;
+  --text-on-dark: #fff5fb;
+  --shadow-soft: 0 8px 32px rgba(120, 40, 90, 0.18);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --font-display: 'Cairo', 'Tajawal', sans-serif;
+  --font-body: 'Tajawal', 'Cairo', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background: linear-gradient(160deg, var(--bg-pink-light) 0%, var(--bg-purple-soft) 55%, #c6a8e8 100%);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent-pink-strong);
+  outline-offset: 2px;
+}
+
+input,
+textarea {
+  font-family: var(--font-body);
+}
+
+/* -------------------- الحاوية الزجاجية (Glassmorphism) -------------------- */
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 0%, var(--glass-highlight), transparent 60%);
+  pointer-events: none;
+}
+
+.glass-btn {
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 999px;
+  color: var(--text-main);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 18px rgba(120, 40, 90, 0.15);
+}
+
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.42);
+  transform: translateY(-2px);
+}
+
+.glass-btn:active {
+  transform: translateY(0);
+}
+
+.glass-btn-primary {
+  background: linear-gradient(135deg, var(--accent-pink), var(--accent-pink-strong));
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 24px rgba(255, 95, 162, 0.45);
+  font-weight: 700;
+}
+
+.glass-btn-primary:hover {
+  background: linear-gradient(135deg, #ff9dcb, #ff70ab);
+}
+
+.glass-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* -------------------- خلفية الجزيئات والقلوب الضوئية -------------------- */
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-particle {
+  position: absolute;
+  bottom: -10%;
+  opacity: 0.55;
+  filter: drop-shadow(0 0 6px rgba(255, 180, 220, 0.6));
+  animation: floatUp linear infinite;
+  will-change: transform;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-115vh) translateX(var(--drift, 20px)) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-particle {
+    animation: none;
+    display: none;
+  }
+}
+
+/* -------------------- تخطيط الصفحة -------------------- */
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px 16px 32px;
+  direction: rtl;
+}
+
+.stage-wrapper {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* -------------------- المقدمة -------------------- */
+
+.intro-wrapper {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.intro-line {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 2.1rem);
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.7;
+  padding: 0 12px;
+  animation: fadeInOut 0.6s ease;
+}
+
+@keyframes fadeInOut {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-fade-out {
+  animation: fadeOutOnly 0.5s ease forwards;
+}
+
+@keyframes fadeOutOnly {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.play-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+  animation: fadeInOut 0.7s ease;
+}
+
+.play-btn {
+  padding: 18px 48px;
+  font-size: 1.25rem;
+  font-family: var(--font-display);
+}
+
+/* -------------------- شريط التقدم -------------------- */
+
+.progress-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.progress-label {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  font-weight: 600;
+  text-align: center;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-pink), var(--accent-pink-strong));
+  transition: width 0.5s ease;
+}
+
+/* -------------------- بطاقة السؤال -------------------- */
+
+.question-card {
+  width: 100%;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: cardIn 0.45s ease;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.question-card.shake {
+  animation: shakeCard 0.5s ease;
+}
+
+@keyframes shakeCard {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-card,
+  .question-card.shake,
+  .intro-line {
+    animation: none !important;
+  }
+}
+
+.question-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 4.2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--text-main);
+}
+
+.question-input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 1rem;
+  color: var(--text-main);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.question-input::placeholder {
+  color: rgba(90, 50, 75, 0.55);
+}
+
+.question-input:focus {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 3px rgba(255, 143, 192, 0.35);
+}
+
+textarea.question-input {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.question-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.question-btn {
+  padding: 14px 34px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  min-height: 48px;
+}
+
+.feedback-message {
+  text-align: center;
+  font-size: 1.02rem;
+  color: var(--text-soft);
+  line-height: 1.7;
+  font-weight: 500;
+  animation: fadeInOut 0.5s ease;
+}
+
+.feedback-message.error {
+  color: #a3265a;
+  font-weight: 700;
+}
+
+.choice-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.choice-btn {
+  flex: 1 1 140px;
+  padding: 18px 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  min-height: 56px;
+}
+
+.mini-hearts {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  animation: fadeInOut 0.6s ease;
+}
+
+.big-emoji {
+  font-size: 3.5rem;
+  text-align: center;
+  animation: shakeCard 0.5s ease;
+}
+
+.big-word {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--accent-pink-strong);
+}
+
+/* -------------------- المشهد الفاصل (القبلة) -------------------- */
+
+.kiss-scene {
+  width: 100%;
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 30%, rgba(255, 200, 225, 0.75), rgba(216, 175, 235, 0.35));
+  border-radius: var(--radius-lg);
+  padding: 40px 20px;
+}
+
+.kiss-emoji {
+  font-size: 4.5rem;
+  animation: pulseKiss 1.4s ease-in-out infinite;
+}
+
+@keyframes pulseKiss {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kiss-emoji {
+    animation: none;
+  }
+}
+
+.kiss-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-pink-strong);
+}
+
+.kiss-line {
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  line-height: 1.7;
+  max-width: 420px;
+}
+
+/* -------------------- المشهد الختامي -------------------- */
+
+.ending-scene {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 6px 40px;
+}
+
+.ending-photo-frame {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+.ending-photo-frame img,
+.ending-photo-frame .photo-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(160deg, #ffd6e8, #d9c2f0);
+  color: var(--text-soft);
+  font-weight: 600;
+  text-align: center;
+  padding: 20px;
+}
+
+.photo-placeholder .ph-icon {
+  font-size: 2.4rem;
+}
+
+.ending-line {
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  line-height: 1.8;
+  max-width: 460px;
+  font-weight: 500;
+  animation: fadeInOut 0.6s ease;
+}
+
+.ending-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6vw, 2.3rem);
+  font-weight: 800;
+  color: var(--accent-pink-strong);
+  text-align: center;
+  margin-top: 6px;
+}
+
+.ending-date {
+  font-size: 1rem;
+  color: var(--text-soft);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.replay-btn {
+  margin-top: 10px;
+  padding: 14px 30px;
+}
+
+/* -------------------- القلب الزجاجي السري -------------------- */
+
+.secret-heart-btn {
+  position: fixed;
+  top: 16px;
+  inset-inline-end: 16px;
+  z-index: 30;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(120, 40, 90, 0.22);
+  animation: heartbeat 2.4s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.15);
+  }
+  30% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secret-heart-btn {
+    animation: none;
+  }
+}
+
+.secret-heart-btn:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 52px;
+  inset-inline-end: 0;
+  background: rgba(58, 17, 48, 0.85);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* -------------------- نافذة الرسالة السرية (Modal) -------------------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 17, 48, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+  animation: fadeInOut 0.25s ease;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 420px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.secret-photo-frame {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.secret-photo-frame img,
+.secret-photo-frame .photo-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* -------------------- التحكم بالموسيقى -------------------- */
+
+.music-control {
+  position: fixed;
+  bottom: 16px;
+  inset-inline-end: 16px;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.music-control button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* -------------------- شاشة تحميل صغيرة -------------------- */
+
+.loading-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 143, 192, 0.35);
+  border-top-color: var(--accent-pink-strong);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: spin 1.6s linear infinite;
+  }
+}
+
+.resend-btn {
+  font-size: 0.85rem;
+  padding: 8px 18px;
+  margin-top: 6px;
+}
+
+/* -------------------- استجابة الهاتف -------------------- */
+
+@media (max-width: 480px) {
+  .question-card {
+    padding: 22px 16px;
+    border-radius: var(--radius-md);
+  }
+  .choice-btn {
+    flex: 1 1 100%;
+  }
+}
